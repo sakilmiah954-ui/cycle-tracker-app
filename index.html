@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eee9ff">
+  <title>Cycle Tracker</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div><p class="eyebrow">YOUR CYCLE, YOUR WAY</p><h1 id="appName">Cycle Tracker</h1></div>
+    <button id="privacyBtn" class="icon-btn" aria-label="Privacy info">ⓘ</button>
+  </header>
+  <main>
+    <section class="hero card">
+      <p class="eyebrow">CYCLE OVERVIEW</p>
+      <h2 id="statusTitle">Start with your last period</h2>
+      <p id="statusText">Add the first day of your last period to see an estimated cycle calendar.</p>
+      <div class="actions">
+        <button id="addPeriodBtn" class="primary">Add period start</button>
+        <button id="logSymptomsBtn" class="secondary">Log symptoms</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head"><h2>Cycle calendar</h2><span id="monthLabel"></span></div>
+      <div class="calendar-head"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+      <div id="calendar" class="calendar"></div>
+      <div class="legend"><span><i class="dot period"></i> Period estimate</span><span><i class="dot fertile"></i> Fertile estimate</span></div>
+    </section>
+
+    <section class="grid">
+      <article class="card metric"><p class="eyebrow">CYCLE LENGTH</p><strong id="cycleLength">28 days</strong><small>Editable estimate</small></article>
+      <article class="card metric"><p class="eyebrow">PERIOD LENGTH</p><strong id="periodLength">5 days</strong><small>Editable estimate</small></article>
+    </section>
+
+    <section class="card">
+      <h2>Quick settings</h2>
+      <label>Average cycle length <span><input id="cycleInput" type="number" min="15" max="45" value="28"> days</span></label>
+      <label>Period duration <span><input id="periodInput" type="number" min="1" max="10" value="5"> days</span></label>
+      <button id="saveSettings" class="secondary full">Save settings</button>
+    </section>
+
+    <section class="card">
+      <h2>Partner connection</h2>
+      <p class="muted">Partner accounts and secure cross-device sharing are planned for the next build. This starter version stores data only on this device.</p>
+      <button id="partnerBtn" class="secondary full">View partner setup plan</button>
+    </section>
+  </main>
+
+  <nav class="bottom-nav"><span class="active">Overview</span><span id="historyNav">History</span><span id="learnNav">Learn</span><span id="profileNav">Profile</span></nav>
+  <dialog id="modal">
+    <div class="modal-inner"><button id="closeModal" class="close">✕</button><h2 id="modalTitle"></h2><div id="modalBody"></div></div>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
